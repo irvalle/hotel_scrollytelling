@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>Scrollytelling: UOC DataViz PEC3</title>
+    <meta name="description" content="Hotel Booking Scrollytelling with Scrollama" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+        * {
+          box-sizing: border-box;
+        }
+      
+        body {
+          margin: 0;
+          font-family: Arial, sans-serif;
+          background:
+          radial-gradient(circle at top right, rgba(212, 163, 115, 0.18), transparent 30%),
+          linear-gradient(180deg, #e9dfcf 0%, #dfd1bf 100%);
+          color: #243040;
+        }
+      
+        /* INTRO */
+        #intro {
+          text-align: center;
+          padding: 120px 20px 80px;
+        }
+      
+        #intro h1 {
+          font-size: 4rem;
+          margin-bottom: 20px;
+        }
+      
+        #intro p {
+          font-size: 1.2rem;
+          color: #5d6878;
+        }
+      
+        /* SCROLLYTELLING LAYOUT */
+        #scrolly {
+          display: flex;
+          max-width: 1400px;
+          margin: auto;
+          padding: 40px;
+          gap: 40px;
+          align-items: flex-start; /* change */
+          overflow: visible;       /* ensure visible overflow */
+          position: relative;
+        }
+      
+        article {
+          width: 35%;
+        }
+      
+        .step {
+          min-height: 65vh;
+          margin-bottom: 48px;
+          padding: 36px;
+          border-radius: 18px;
+          background: rgba(247, 241, 232, 0.9);
+          border: 1px solid rgba(36, 48, 64, 0.08);
+          box-shadow: 0 12px 30px rgba(36, 48, 64, 0.08);
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: flex-start;
+        }
+      
+        .step p {
+          font-size: 1.2rem;
+          line-height: 1.7;
+        }
+      
+        .step.is-active {
+          border-left: 5px solid #d4a373;
+          background: #f7f1e8;
+        }
+      
+        .sticky-thing {
+          width: 65%;
+          position: sticky;      /* keep sticky, not fixed */
+          top: 20px;             /* change from 0 */
+          height: auto;
+          min-height: 80vh;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          overflow: visible;
+        }
+      
+        .sticky-thing img {
+          width: 100%;
+          max-height: 80vh;
+          object-fit: contain;
+          border-radius: 14px;
+          display: block;
+          transition: all 0.3s ease;
+        }
+      
+        #outro {
+          /* add height to extend scroll space */
+          height: 1px;
+        }
+      </style>
+  </head>
+
+  <body>
+    <main>
+      <section id="intro">
+        <h1 class="intro__hed">The Fragility of a Booking</h1>
+        <p class="intro__dek">
+          by Isabel Rodríguez Valle
+        </p>
+      </section>
+
+      <section id="scrolly">
+        <article>
+          <div class="step" data-step="hotel">
+            <h2>Hotels at Max Capacity</h2>
+            <p>
+              Portugal’s coastline glows with occupancy.
+              Every lit window marks a room already claimed by a guest.
+            </p>
+          </div>
+        
+          <div class="step" data-step="cancel">
+            <h2>Change of Plans</h2>
+            <p>
+              More than 37% of reservations in the dataset were cancelled.
+
+              Each cancellation is a room that might stay dark.
+            </p>
+          </div>
+          
+          <div class="step" data-step="door">
+            <h2>So what drives cancellations?</h2>
+            <p>
+            </p>
+          </div>
+
+          <div class="step" data-step="lead">
+            <h2>The Earlier the Booking, the Greater the Risk</h2>
+            <p>
+              Reservations made far in advance are much more likely to be annulled.
+            </p>
+          </div>
+        
+          <div class="step" data-step="season">
+            <h2>Season Shapes Cancellation Patterns</h2>
+            <p>
+              Summer months concentrate both tourism and instability.
+            </p>
+          </div>
+        
+          <div class="step" data-step="segments">
+            <h2>Not All Travelers Behave the Same</h2>
+            <p>
+              Online travel agencies and groups experience higher cancellation rates.
+            </p>
+          </div>
+
+          <div class="step" data-step="loyalty">
+            <h2>Be our guest</h2>
+            <p>
+              Returning guests cancel less frequently than first-time customers,
+              suggesting that familiarity reduces uncertainty.
+            </p>
+          </div>
+
+          <div class="step" data-step="deposit">
+            <h2>Even when money is at stake...</h2>
+            <p>
+              Cancellation happens even when guests risk losing money through 
+              non-refundable deposits.
+            </p>
+          </div>
+        
+          <div class="step" data-step="lead-deposit">
+            <h2>... time is unforgiving</h2>
+            <p>
+              Non-refundable policies are often tied to early bookings, 
+              where cancellations are most common.
+            </p>
+          </div>
+
+          <div class="step" data-step="ending">
+            <h2>The Uncertainty of Travelling</h2>
+            <p>
+              Hotels are not only managing guests.
+              They are managing uncertainty.
+            </p>
+          </div>
+        </article>
+
+        <div class="sticky-thing">
+          <img
+            id="graphic"
+            src="assets/img/hotel-full.png"
+            alt="Hotel visualization"
+          >
+
+        </div>
+      </section>
+
+      <section id="outro"></section>
+    </main>
+
+    <!-- <div class='debug'></div> -->
+    <script src="https://unpkg.com/intersection-observer@0.5.1/intersection-observer.js"></script>
+    <script src="https://unpkg.com/scrollama"></script>
+    <script>
+      var main = document.querySelector("main");
+      var scrolly = main.querySelector("#scrolly");
+      var sticky = scrolly.querySelector(".sticky-thing");
+      var article = scrolly.querySelector("article");
+      var steps = article.querySelectorAll(".step");
+
+      var graphic = document.querySelector("#graphic");
+
+      // initialize the scrollama
+      var scroller = scrollama();
+
+      // scrollama event handlers
+      function handleStepEnter(response) {
+        // response = { element, direction, index }
+        var el = response.element;
+
+        // remove is-active from all steps
+        // then add is-active to this step
+        steps.forEach(step => step.classList.remove('is-active'));
+        el.classList.add('is-active');
+
+        var step = el.dataset.step;
+
+        if(step === "hotel") {
+          graphic.src = "assets/img/hotel-full.png";
+        }
+      
+        if(step === "cancel") {
+          graphic.src = "assets/img/hotel-cancel.png";
+        }
+      
+        if(step === "door") {
+          graphic.src = "assets/img/hotel-zoom.gif";
+        }
+
+        if(step === "lead") {
+          graphic.src = "assets/graphs/leadtime-tv.png";
+        }
+      
+        if(step === "season") {
+          graphic.src = "assets/graphs/seasonality-tv.png";
+        }
+      
+        if(step === "segments") {
+          graphic.src = "assets/graphs/segment-tv.png";
+        }
+
+        if(step === "loyalty") {
+          graphic.src = "assets/graphs/loyalty-tv.png";
+        }
+
+        if(step === "deposit") {
+          graphic.src = "assets/graphs/deposit-tv.png";
+        }
+
+        if(step === "lead-deposit") {
+          graphic.src = "assets/graphs/deposit-leadtime-tv.png";
+        }
+      
+        if(step === "ending") {
+          graphic.src = "assets/graphs/final-tv.png";
+        }
+      
+      }
+      
+      function init() {
+      
+        scroller.setup({
+          step: "#scrolly article .step",
+          offset: 0.5,
+          debug: false
+        })
+        .onStepEnter(handleStepEnter);
+      
+        window.addEventListener("resize", scroller.resize);
+      }
+
+      init();
+    </script>
+  </body>
+</html>
